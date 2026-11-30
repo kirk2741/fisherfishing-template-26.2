@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fisherfishing",
+	"version": "${version}",
+	"name": "Neko Auto Fisher",
+	"description": "Client-side fishing minigame automation with native screenshot detection.",
+	"authors": [
+		"Neko"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/neko-fisher-fishing/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.neko.autofisher.NekoFisherFishing"
+		],
+		"client": [
+			"com.neko.autofisher.client.NekoFisherFishingClient"
+		]
+	},
+	"mixins": [
+		"neko-fisher-fishing.mixins.json",
+		{
+			"config": "neko-fisher-fishing.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

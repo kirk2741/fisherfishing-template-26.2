@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import com.neko.autofisher.client.NekoFisherFishingClient;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
@@ -140,13 +140,11 @@ public class FishingNativeCapture {
         return observation;
     }
 
-    public void onRenderFrame(
-            RenderFrameEvent.Post event
-    ) {
+    public void onRenderFrame() {
 
         Minecraft mc = Minecraft.getInstance();
 
-        if (!FisherFishingClient.CONTROLLER.isEnabled()
+        if (!NekoFisherFishingClient.CONTROLLER.isEnabled()
                 || mc.player == null
                 || mc.level == null
                 || mc.gui.screen() != null
@@ -184,7 +182,7 @@ public class FishingNativeCapture {
 
             capturePending = false;
 
-            FisherFishing.LOGGER.error(
+            NekoFisherFishing.LOGGER.error(
                     "[Native] Capture failed",
                     e
             );
@@ -200,7 +198,7 @@ public class FishingNativeCapture {
 
             if (image == null
                     || requestGeneration != generation
-                    || !FisherFishingClient.CONTROLLER.isEnabled()) {
+                    || !NekoFisherFishingClient.CONTROLLER.isEnabled()) {
                 return;
             }
 
@@ -427,7 +425,7 @@ public class FishingNativeCapture {
 
             if (insideGreen && !previousOverlap) {
 
-                FisherFishing.LOGGER.debug(
+                NekoFisherFishing.LOGGER.debug(
                         "[OVERLAP HIT] Fish={}, Green={}, Score={}, Velocity={}",
                         fish.centerX(),
                         zones,
@@ -439,7 +437,7 @@ public class FishingNativeCapture {
             if (predictedInside
                     && !previousPredictedInside) {
 
-                FisherFishing.LOGGER.debug(
+                NekoFisherFishing.LOGGER.debug(
                         "[PREDICT HIT] Fish={}, FutureX={}, Velocity={}, Green={}, ActualOverlap={}",
                         fish.centerX(),
                         predictedX,
@@ -476,9 +474,9 @@ public class FishingNativeCapture {
                         (now - fpsStart)
                                 / 1_000_000_000.0;
 
-                if (seconds > 0 && FisherFishing.LOGGER.isDebugEnabled()) {
+                if (seconds > 0 && NekoFisherFishing.LOGGER.isDebugEnabled()) {
 
-                    FisherFishing.LOGGER.debug(
+                    NekoFisherFishing.LOGGER.debug(
                             "[Native PERF] Processed FPS={}, BarCached={}, Conversion={}ms, Detection={}ms",
                             String.format(
                                     Locale.ROOT,
@@ -497,7 +495,7 @@ public class FishingNativeCapture {
                     );
                 }
 
-                FisherFishing.LOGGER.debug(
+                NekoFisherFishing.LOGGER.debug(
                         "[Native] Frame={}x{}, Bar={}, HUD={}, Green={}, Fish={}, Score={}, Velocity={}, Inside={}, PredictedX={}, PredictedInside={}, Gone={}",
                         width,
                         height,
@@ -531,7 +529,7 @@ public class FishingNativeCapture {
             previousOverlap = false;
             previousPredictedInside = false;
 
-            FisherFishing.LOGGER.error(
+            NekoFisherFishing.LOGGER.error(
                     "[Native] Detection failed",
                     e
             );
